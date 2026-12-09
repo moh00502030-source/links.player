@@ -1141,6 +1141,27 @@ html.tv body.kid.ks #cards .card:focus { transform: translateY(-4px) scale(1.03)
   .wbpub.alw:has(input:checked) { border-color: #16a34a; background: color-mix(in srgb, #16a34a 8%, var(--panel)); }
   .wbitem .tags span.alw { background: color-mix(in srgb, #16a34a 16%, var(--panel2)); color: #15803d; font-weight: 700; }
 </style>
+<style id="vp-38">
+  #lockov .lb { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #lockov .lkbig { min-height: 52px; padding: 0 28px; font-size: 18px; }
+  #lockov .lkchips { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.07); }
+  #lockov .lkchips[hidden] { display: none; } #lockov .lkchips span { font-weight: 700; }
+  #lockov .lkchips div { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; } #lockov .lkchips .btn { min-height: 48px; min-width: 96px; font-size: 17px; font-weight: 800; }
+  #lockov .lkrow { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  #lockov .lklink { background: none; border: 0; color: inherit; opacity: .6; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px; }
+  #lockov .lklink:hover, #lockov .lklink:focus-visible { opacity: 1; }
+  #byeov { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 95; background: #1b1f3b; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  #byeov[hidden] { display: none; } #byeov .lb { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+</style>
+<style id="vp-39">
+  .trmode { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .trmode label { display: flex; gap: 8px; align-items: flex-start; padding: 10px; border: 1.5px solid var(--line, #ccd); border-radius: 12px; cursor: pointer; }
+  .trmode label:has(input:checked) { border-color: var(--acc, #5b7cfa); background: color-mix(in srgb, var(--acc, #5b7cfa) 10%, transparent); }
+  .trmode input { margin-top: 3px; } .trmode span { display: flex; flex-direction: column; } .trmode small { opacity: .7; font-size: 12px; }
+  .trq { display: flex; gap: 6px; flex-wrap: wrap; } .trq .btn { min-width: 0; padding-inline: 10px; }
+  #btrim[data-n]:not([data-n=""])::after { content: attr(data-n); font-size: 11px; margin-inline-start: 3px; }
+  @media (max-width: 560px) { .trmode { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -1190,15 +1211,15 @@ html.tv body.kid.ks #cards .card:focus { transform: translateY(-4px) scale(1.03)
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
 </svg>
 
-<div id="kbar"><button id="reloadbtn" class="btn sq" aria-label="تحديث الصفحة" title="تحديث الصفحة (دون تسجيل الخروج)"></button><button id="themebtn" class="btn sq" aria-label="الوضع الليلي" title="الوضع الليلي"></button><button id="afsbtn" class="btn sq" title="ملء الشاشة للتطبيق" aria-label="ملء الشاشة">⛶</button><button id="backbtn" class="btn">‹ رجوع</button><button id="gamesbtn" class="btn" title="منصة التسلية والترفيه">🎮 التسلية والترفيه</button><span id="rem"></span><span id="who"></span><button id="kloginbtn" class="btn">دخول بحساب</button><button id="livebtn" class="btn" title="ماذا يفعل التابعون الآن؟">🟢 الآن</button><button id="repbtn" class="btn">سجل المشاهدة</button><button id="rqbtn" class="btn">طلبات الوقت</button><button id="kidsbtn" class="btn">التابعين والصلاحيات</button><button id="bkbtn" class="btn">نسخ احتياطي</button><button id="usersbtn" class="btn">الحسابات</button><button id="srcbtn" class="btn" title="مجلدات درايف من أي حساب">📂 مصادر درايف</button><button id="kuibtn" class="btn" title="تبديل شكل الواجهة">🎨 الشكل</button><button id="instbtn" class="btn" title="أيقونة للمشغل على الشاشة الرئيسية أو سطح المكتب">📲 تثبيت على الجهاز</button><button id="fullpbtn" class="btn" title="فتح المشغل بصفحة كاملة خارج صفحة الموقع (لتعمل كل الفيديوهات)">⛶ فتح بصفحة كاملة</button><button id="plinkbtn" class="btn" title="رابط المشغل المباشر لمتصفح الكشك">📺 الرابط المباشر للكشك</button><button id="webbtn" class="btn" title="مواقع يتصفحها التابع داخل المشغل فقط">🌐 مواقع للتصفح</button><button id="dkbtn" class="btn" title="تشغيل مقاطع درايف مباشرة ومع قفل الشاشة">🔑 درايف</button><button id="contactbtn" class="btn" title="طريقة التواصل التي تظهر في شاشات الدخول">التواصل</button><button id="pwbtn" class="btn">كلمة سري</button><button id="lockbtn" class="btn sq" aria-label="الحساب الرئيسي"></button><button id="exitbtn" class="btn">خروج</button><span id="brand"><i><svg class="i"><use href="#i-play"/></svg></i><em>المشغل الذكي</em></span></div>
+<div id="kbar"><button id="reloadbtn" class="btn sq" aria-label="تحديث الصفحة" title="تحديث الصفحة (دون تسجيل الخروج)"></button><button id="themebtn" class="btn sq" aria-label="الوضع الليلي" title="الوضع الليلي"></button><button id="afsbtn" class="btn sq" title="ملء الشاشة للتطبيق" aria-label="ملء الشاشة">⛶</button><button id="backbtn" class="btn">‹ رجوع</button><button id="gamesbtn" class="btn" title="منصة التسلية والترفيه">🎮 التسلية والترفيه</button><span id="rem"></span><span id="who"></span><button id="kloginbtn" class="btn">دخول بحساب</button><button id="livebtn" class="btn" title="ماذا يفعل التابعون الآن؟">🟢 الآن</button><button id="repbtn" class="btn">سجل المشاهدة</button><button id="rqbtn" class="btn">طلبات الوقت</button><button id="kidsbtn" class="btn">التابعين والصلاحيات</button><button id="bkbtn" class="btn">نسخ احتياطي</button><button id="usersbtn" class="btn">الحسابات</button><button id="srcbtn" class="btn" title="مجلدات درايف من أي حساب">📂 مصادر درايف</button><button id="kuibtn" class="btn" title="تبديل شكل الواجهة">🎨 الشكل</button><button id="instbtn" class="btn" title="أيقونة للمشغل على الشاشة الرئيسية أو سطح المكتب">📲 تثبيت على الجهاز</button><button id="fullpbtn" class="btn" title="فتح المشغل بصفحة كاملة خارج صفحة الموقع (لتعمل كل الفيديوهات)">⛶ فتح بصفحة كاملة</button><button id="plinkbtn" class="btn" title="رابط المشغل المباشر لمتصفح الكشك">📺 الرابط المباشر للكشك</button><button id="webbtn" class="btn" title="مواقع يتصفحها التابع داخل المشغل فقط">🌐 مواقع للتصفح</button><button id="dkbtn" class="btn" title="تشغيل مقاطع درايف مباشرة ومع قفل الشاشة">🔑 درايف</button><button id="contactbtn" class="btn" title="طريقة التواصل التي تظهر في شاشات الدخول">التواصل</button><button id="pwbtn" class="btn">كلمة سري</button><button id="lockbtn" class="btn sq" aria-label="الحساب الرئيسي"></button><button id="exitbtn" class="btn">🚪 الخروج من المتصفح</button><span id="brand"><i><svg class="i"><use href="#i-play"/></svg></i><em>المشغل الذكي</em></span></div>
 <div id="home"><div id="cards"></div></div>
 <div id="gamesov" hidden><iframe id="gamesfr" title="منصة التسلية والترفيه" allow="fullscreen"></iframe></div>
-<div id="gamodal" class="modal" hidden><div class="dlg"><div class="dh"><h2>🎮 التسلية والترفيه</h2><button id="gmx" class="ib" aria-label="إغلاق"></button></div><div class="pane"><p id="gmtxt" style="font-size:16px;line-height:1.8;margin:6px 0 4px"></p><div id="gmreq" class="df" hidden><button class="btn primary" type="button" data-gq="15">اطلب 15 دقيقة</button><button class="btn" type="button" data-gq="30">اطلب 30 دقيقة</button><button class="btn primary" type="button" data-gq="10" hidden>اطلب 10 دقائق</button></div></div></div></div>
+<div id="gamodal" class="modal" hidden><div class="dlg"><div class="dh"><h2>🎮 التسلية والترفيه</h2><button id="gmx" class="ib" aria-label="إغلاق"></button></div><div class="pane"><p id="gmtxt" style="font-size:16px;line-height:1.8;margin:6px 0 4px"></p><div id="gmreq" class="df" hidden><button class="btn primary" type="button" data-gq="5">اطلب 5 دقائق</button><button class="btn primary" type="button" data-gq="10">اطلب 10 دقائق</button><button class="btn primary" type="button" data-gq="15">اطلب 15 دقيقة</button></div></div></div></div>
 <div id="klogin" hidden><div class="lb"><div class="lgav"><svg class="i"><use href="#i-lock"/></svg></div><div id="klmsg" style="font-size:22px;margin-bottom:12px;font-weight:800">تسجيل الدخول</div><small class="lgsub">اكتب اسم المستخدم وكلمة السر ثم اضغط «دخول»</small>
   <div class="lgin"><span class="lgi">👤</span><input id="klname" type="text" placeholder="اسم المستخدم" autocomplete="username" maxlength="40" autocapitalize="none" autocorrect="off" spellcheck="false" dir="auto"></div>
   <div class="pwrap lgin"><span class="lgi">🔑</span><input id="klpass" type="password" placeholder="كلمة السر" autocomplete="current-password"><button type="button" id="klshow" class="ib" aria-label="إظهار كلمة السر" aria-pressed="false">👁</button></div><div id="klcaps" class="lgcaps" hidden>⇪ زر الأحرف الكبيرة (Caps Lock) مفعّل</div>
   <div class="hint" id="klerr" style="margin:10px 0"></div><button id="klgo" class="btn primary">دخول</button><button id="klvk" class="btn vkt" type="button" aria-pressed="false" title="إظهار / إخفاء لوحة المفاتيح">⌨ لوحة المفاتيح</button><button id="klpar" class="btn" hidden>دخول الحساب الرئيسي</button><button id="klcontact" class="btn" type="button">✉ تواصل مع المدير</button></div></div>
-<div id="lockov" hidden><div class="lb"><div id="lockmsg"></div><div id="lockreq" class="hint" style="margin:10px 0"></div><div id="lockrb"><button class="btn primary" data-rq="15">طلب 15 دقيقة إضافية</button><button class="btn primary" data-rq="30">طلب 30 دقيقة إضافية</button><button class="btn primary" data-rq="10" hidden>طلب 10 دقائق إضافية</button></div><button id="lockopen" class="btn primary" type="button" hidden>📂 المتاح طوال اليوم</button><button id="lockback" class="btn" hidden>‹ عودة لتسجيل الدخول</button><button id="lockpar" class="btn primary">للحساب الرئيسي</button><button id="lockexit" class="btn">خروج</button></div></div>
+<div id="lockov" hidden><div class="lb"><div id="lockmsg"></div><div id="lockreq" class="hint" style="margin:10px 0"></div><button id="lockask" class="btn primary lkbig" type="button">⏱ طلب وقت إضافي</button><div id="lockrb" class="lkchips" hidden><span>كم دقيقة تحتاج؟</span><div><button class="btn" type="button" data-rq="5">5 دقائق</button><button class="btn" type="button" data-rq="10">10 دقائق</button><button class="btn" type="button" data-rq="15">15 دقيقة</button></div></div><button id="lockopen" class="btn primary" type="button" hidden>📂 المتاح طوال اليوم</button><div class="lkrow"><button id="lockback" class="btn" hidden>‹ عودة لتسجيل الدخول</button><button id="lockexit" class="btn" type="button">🚪 الخروج من المتصفح</button></div><button id="lockpar" class="lklink" type="button">🔑 دخول الحساب الرئيسي</button></div></div>
 
 <div id="pmodal" class="modal" hidden><div class="dlg">
   <div class="dh"><h2 id="pt">دخول الحساب الرئيسي</h2><button id="px" class="ib" aria-label="إغلاق"></button></div>
@@ -1298,7 +1319,7 @@ html.tv body.kid.ks #cards .card:focus { transform: translateY(-4px) scale(1.03)
       <div id="fdbar"><div id="crumb2" class="crumb"></div>
         <div id="fdact" class="grow tb"><button id="fnew" class="btn ibt" title="مجموعة جديدة" aria-label="مجموعة جديدة"><svg class="i"><use href="#i-folderplus"/></svg></button><button id="fedit" class="btn ibt" title="محتوى المجموعة" aria-label="محتوى المجموعة"><svg class="i"><use href="#i-playlist"/></svg></button><div class="menuwrap"><button id="fmore" class="btn ibt" title="المزيد" aria-label="المزيد" aria-haspopup="true"><svg class="i"><use href="#i-more"/></svg></button><div id="fmenu" class="pmenu" role="menu" hidden><button id="fmove" role="menuitem"><svg class="i"><use href="#i-move"/></svg><span class="ml">نقل</span></button><button id="fcom" role="menuitem"><svg class="i"><use href="#i-chat"/></svg><span class="ml">تعليقات</span></button><button id="fstyle" role="menuitem"><svg class="i"><use href="#i-palette"/></svg><span class="ml">شكل ولون</span></button><button id="fren" role="menuitem"><svg class="i"><use href="#i-edit"/></svg><span class="ml">إعادة تسمية</span></button><button id="fdel" role="menuitem"><svg class="i"><use href="#i-del"/></svg><span class="ml">حذف</span></button></div></div></div></div>
       <div id="dvbar" hidden></div><div id="allbar"><input id="qs" type="search" placeholder="بحث باسم المقطع أو القناة..." aria-label="بحث"></div>
-      <div id="bulk" class="grow" style="border:0;padding:4px 16px 8px;flex-wrap:wrap"><button id="bsel" class="btn ibt" title="تحديد للنقل أو الحذف" aria-label="تحديد"><svg class="i"><use href="#i-check"/></svg></button><button id="ball" class="btn ibt" title="تحديد الكل" aria-label="تحديد الكل" hidden><svg class="i"><use href="#i-all"/></svg></button><button id="bmove" class="btn ibt" title="نقل المحدد" aria-label="نقل المحدد" hidden><svg class="i"><use href="#i-move"/></svg></button><button id="bdel" class="btn ibt danger" title="حذف المحدد" aria-label="حذف المحدد" hidden><svg class="i"><use href="#i-del"/></svg></button><button id="delq" class="btn" type="button" title="طلبات الحذف المعلّقة" hidden>🗑 بانتظار الحذف<span>0</span></button></div>
+      <div id="bulk" class="grow" style="border:0;padding:4px 16px 8px;flex-wrap:wrap"><button id="bsel" class="btn ibt" title="تحديد للنقل أو الحذف" aria-label="تحديد"><svg class="i"><use href="#i-check"/></svg></button><button id="ball" class="btn ibt" title="تحديد الكل" aria-label="تحديد الكل" hidden><svg class="i"><use href="#i-all"/></svg></button><button id="bmove" class="btn ibt" title="نقل المحدد" aria-label="نقل المحدد" hidden><svg class="i"><use href="#i-move"/></svg></button><button id="btrim" class="btn ibt" type="button" title="قص المحدد (البداية / النهاية / الوسط)" aria-label="قص المحدد" hidden><svg class="i"><use href="#i-cut"/></svg></button><button id="bdel" class="btn ibt danger" title="حذف المحدد" aria-label="حذف المحدد" hidden><svg class="i"><use href="#i-del"/></svg></button><button id="delq" class="btn" type="button" title="طلبات الحذف المعلّقة" hidden>🗑 بانتظار الحذف<span>0</span></button></div>
       <div id="sortslot"></div>
       <ul id="list"></ul>
     </div>
@@ -1375,6 +1396,24 @@ html.tv body.kid.ks #cards .card:focus { transform: translateY(-4px) scale(1.03)
 </div>
 
 <!-- نافذة تخطي أجزاء -->
+<div id="trmodal" class="modal" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="trt">
+    <div class="dh"><h2 id="trt">✂️ قص المقاطع المحددة</h2><button id="trx" class="ib" aria-label="إغلاق"></button></div>
+    <p class="hint" id="trn" style="margin:0 0 10px"></p>
+    <div class="trmode" role="radiogroup" aria-label="مكان القص">
+      <label><input type="radio" name="trm" value="s" checked><span><b>⏮ البداية</b><small>حذف أول المدة من كل مقطع</small></span></label>
+      <label><input type="radio" name="trm" value="e"><span><b>⏭ النهاية</b><small>حذف آخر المدة من كل مقطع</small></span></label>
+      <label><input type="radio" name="trm" value="m"><span><b>⏸ الوسط</b><small>حذف جزء من وقت إلى وقت</small></span></label>
+    </div>
+    <div class="srow" id="trlen"><div class="fld"><label for="trd">المدة</label><input id="trd" type="text" dir="ltr" placeholder="0:30" autocomplete="off"></div>
+      <div class="fld"><label>اختيار سريع</label><div class="trq"><button class="btn" type="button" data-t="0:10">10ث</button><button class="btn" type="button" data-t="0:15">15ث</button><button class="btn" type="button" data-t="0:30">30ث</button><button class="btn" type="button" data-t="1:00">1د</button></div></div></div>
+    <div class="srow" id="trmid" hidden><div class="fld"><label for="trf">من</label><input id="trf" type="text" dir="ltr" placeholder="2:00" autocomplete="off"></div>
+      <div class="fld"><label for="trto">إلى</label><input id="trto" type="text" dir="ltr" placeholder="2:30" autocomplete="off"></div></div>
+    <label class="ck" style="margin-top:10px"><input id="trrep" type="checkbox"><span>استبدال القص السابق في هذه المقاطع (وإلا يُضاف إليه)</span></label>
+    <p class="hint" style="margin:8px 0 0">الصيغة د:ث مثل 0:30 أو 1:15. القص لا يغيّر الملف الأصلي: المشغل يتخطى الجزء المحدد تلقائياً عند التشغيل للحساب الرئيسي وتابعيه.</p>
+    <div class="df"><button id="trok" class="btn primary" type="button">✂️ تطبيق القص</button><button id="trclr" class="btn danger" type="button">إزالة كل القص من المحدد</button><button id="trc" class="btn" type="button">إلغاء</button></div>
+  </div>
+</div>
 <div id="smodal" class="modal" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="smt">
     <div class="dh"><h2 id="smt">تخطي أجزاء</h2><button id="sx" class="ib" aria-label="إغلاق"></button></div>
@@ -1573,6 +1612,7 @@ html.tv body.kid.ks #cards .card:focus { transform: translateY(-4px) scale(1.03)
   <ol class="plsteps" id="inststeps"></ol>
   <div class="hint" id="instnote" style="line-height:1.8"></div>
 </div></div></div>
+<div id="byeov" hidden><div class="lb"><div style="font-size:56px">👋</div><div style="font-size:22px;font-weight:800">تم تسجيل الخروج</div><div class="hint" style="color:#c9cff5;font-size:15px">يمكنك إغلاق المتصفح الآن.</div><button id="byeback" class="btn primary" type="button">↩ الدخول من جديد</button></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
@@ -1645,7 +1685,7 @@ const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s /
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 const durTxt = c => c.dur ? fmt(c.dur) : '--:--';
 const times = n => n === 1 ? 'مرة واحدة' : n === 2 ? 'مرتين' : n <= 10 ? n + ' مرات' : n + ' مرة';
-const WRITE = new Set(['liveKick', 'setPlayerUrl', 'livePause', 'getPerms', 'setPerm', 'getActivity', 'webCredList', 'webCredSave', 'webCredDel', 'webCredP', 'myQuota', 'copyKid', 'webList', 'webSave', 'webDel', 'webProbe', 'webFetchP', 'driveDiag', 'srcList', 'srcAdd', 'srcGet', 'srcDel', 'srcAddItems', 'dmInfo', 'setDriveKey', 'testDriveKey', 'driveInfo', 'driveShare', 'liveGet', 'addPlay', 'saveSkips', 'addFav', 'renameFav', 'deleteFav', 'addGroup', 'renameGroup', 'deleteGroup', 'setGroupClips', 'setClipGroups',
+const WRITE = new Set(['liveKick', 'setPlayerUrl', 'livePause', 'getPerms', 'setPerm', 'getActivity', 'webCredList', 'webCredSave', 'webCredDel', 'webCredP', 'myQuota', 'copyKid', 'webList', 'webSave', 'webDel', 'webProbe', 'webFetchP', 'driveDiag', 'srcList', 'srcAdd', 'srcGet', 'srcDel', 'srcAddItems', 'dmInfo', 'setDriveKey', 'testDriveKey', 'driveInfo', 'driveShare', 'liveGet', 'addPlay', 'saveSkips', 'saveSkipsMany', 'addFav', 'renameFav', 'deleteFav', 'addGroup', 'renameGroup', 'deleteGroup', 'setGroupClips', 'setClipGroups',
   'addClip', 'addClips', 'saveProgress', 'addDriveFolder', 'addYouTubePlaylist', 'previewDriveFolder', 'previewYouTubePlaylist', 'previewYouTubeChannel', 'addYouTubeChannel', 'convertPlaylist', 'clearDeleteMarks', 'getPolicy', 'setPolicy', 'resolveQuota', 'endSessions', 'getData', 'extendTime', 'saveKid', 'deleteKid', 'getKids',
   'getReport', 'toggleLike', 'setGroupStyle', 'setContact', 'logParentWatch', 'renameClip', 'deleteClip', 'deleteClips', 'getRequests', 'resolveRequest', 'reportDur', 'getUsers', 'saveUser', 'deleteUser', 'changeMyPassword',
   'getKidClips', 'setKidClip', 'resetKidClip', 'addComment', 'deleteComment', 'moveGroup', 'deleteGroups', 'moveGroups', 'moveClips', 'setGroupSort', 'fillMeta', 'exportLinks', 'restoreLinks', 'backupNow']);
@@ -1748,7 +1788,7 @@ function drawMarks(d) {
   const key = (c ? c.url + '|' + c.skips : '') + '|' + Math.round(d || 0);
   if (key === markKey) return; markKey = key; m.innerHTML = '';
   if (!c || !(d > 0) || !c.skipR) return;
-  c.skipR.forEach(([a, b]) => { if (a >= d) return;
+  c.skipR.map(r => skAbs(r, d)).filter(Boolean).forEach(([a, b]) => { if (a >= d) return;
     const e = document.createElement('div'); e.className = 'mk';
     e.style.left = (a / d * 100) + '%'; e.style.width = ((Math.min(b, d) - a) / d * 100) + '%'; m.append(e); });
 }
@@ -1782,21 +1822,24 @@ function parseSkips(str) {
   const out = [];
   String(str || '').split(/[|؛;\n]+/).forEach(part => {
     part = part.trim(); if (!part) return;
+    if (/^[~≈]/.test(part)) { const e = parseT(part.slice(1)); if (e > 0) out.push([-Math.floor(e), Infinity]); return; }
     const m = part.split(/\s*[-–—]\s*/), a = parseT(m[0]);
     if (isNaN(a)) return;
     const b = (m.length > 1 && m[1].trim() !== '') ? parseT(m[1]) : Infinity;
     if (!isNaN(b) && b > a) out.push([a, b]);
   });
-  return out.sort((x, y) => x[0] - y[0]);
+  return out.sort((x, y) => (x[0] < 0 ? 1e9 : x[0]) - (y[0] < 0 ? 1e9 : y[0]));
 }
-const fmtSkips = r => r.map(([a, b]) => fmt(a) + '-' + (isFinite(b) ? fmt(b) : '')).join(' | ');
+const fmtSkips = r => r.map(([a, b]) => a < 0 ? '~' + fmt(-a) : fmt(a) + '-' + (isFinite(b) ? fmt(b) : '')).join(' | ');
+/* يحوّل «آخر N ثانية» إلى مدى فعلي عند معرفة مدة المقطع */
+const skAbs = (r, d) => r[0] >= 0 ? r : (d > 0 && isFinite(d) ? [Math.max(0, d + r[0]), Infinity] : null);
 function prepSkips(c) { c.skipR = parseSkips(c.skips); }
 
 let skipBusy = false;
 function checkSkip(t, d) {
   const c = PL[i];
   if (skipBusy || seeking || !cur || !c || !c.skipR || !c.skipR.length) return;
-  for (const [a, b] of c.skipR) {
+  for (const r0 of c.skipR) { const r = skAbs(r0, d); if (!r) continue; const [a, b] = r;
     if (t >= a && t < b - 0.05) {
       skipBusy = true; setTimeout(() => { skipBusy = false; }, 700);
       if (!isFinite(b) || (d > 0 && isFinite(d) && b >= d - 0.5)) ended(); else cur.seek(b);
@@ -1813,7 +1856,7 @@ function renderSkips() {
   if (!c || !c.skipR.length) { const e = document.createElement('li'); e.className = 'empty'; e.textContent = 'لا توجد أجزاء محددة لهذا المقطع'; ul.append(e); return; }
   c.skipR.forEach((r, k) => {
     const li = document.createElement('li'), sp = document.createElement('span');
-    sp.textContent = 'من ' + fmt(r[0]) + '  إلى  ' + (isFinite(r[1]) ? fmt(r[1]) : 'نهاية المقطع');
+    sp.textContent = r[0] < 0 ? '✂️ آخر ' + fmt(-r[0]) + ' من المقطع' : r[0] === 0 && isFinite(r[1]) ? '✂️ أول ' + fmt(r[1]) + ' من المقطع' : 'من ' + fmt(r[0]) + '  إلى  ' + (isFinite(r[1]) ? fmt(r[1]) : 'نهاية المقطع');
     const b = document.createElement('button'); b.className = 'ib'; b.innerHTML = ico('del'); b.setAttribute('aria-label', 'حذف هذا الجزء');
     b.onclick = () => { c.skipR.splice(k, 1); persistSkips(c); };
     li.append(sp, b); ul.append(li);
@@ -1837,7 +1880,7 @@ $('sadd').onclick = () => {
   if (isNaN(a) || isNaN(b)) return toast('أدخل الوقت بصيغة د:ث مثل 1:30', true);
   if (b <= a) return toast('وقت «إلى» يجب أن يكون أكبر من «من»', true);
   c.skipR.push([Math.floor(a), isFinite(b) ? Math.floor(b) : Infinity]);
-  c.skipR.sort((x, y) => x[0] - y[0]);
+  c.skipR.sort((x, y) => (x[0] < 0 ? 1e9 : x[0]) - (y[0] < 0 ? 1e9 : y[0]));
   $('sfrom').value = $('sto').value = ''; persistSkips(c); $('sfrom').focus();
 };
 ['sfrom', 'sto'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('sadd').click(); }));
@@ -2515,7 +2558,7 @@ function clipLi(c, queue, k, sel) {
     li.tabIndex = 0; li.onclick = () => { PL = queue.slice(); i = k; load(); renderList(); }; li.onkeydown = e => { if (e.key === 'Enter') li.click(); };
   }
   const n = E('span', 'n'); n.innerHTML = '<span class="num">' + (k + 1) + '</span><span class="eq"><i></i><i></i><i></i></span>';
-  const t = E('span', 't'), b = E('b'); b.append(E('span', 'nm', c.name), ' ', E('em', 'dur', durTxt(c)));
+  const t = E('span', 't'), b = E('b'); b.append(E('span', 'nm', c.name), ' ', E('em', 'dur', durTxt(c))); if (c.skipR && c.skipR.length) { const k = E('em', 'trtag', '✂️'); k.title = 'قص: ' + c.skips; b.append(' ', k); }
   const sm = document.createElement('small'), s1 = E('span', 'src', badge(c)); sm.append(s1, E('span', '', '📺 ' + (c.ch || '—')));
   if (c.plays) sm.append(E('span', '', 'شُغّل ' + c.plays + ' مرة'));
   if (c.del) { li.classList.add('delmk'); sm.append(E('span', 'delbadge', '🗑 بانتظار الحذف' + (ME && ME.role === 'owner' ? ' — ' + c.del : ''))); }
@@ -2707,8 +2750,9 @@ $('dqdel').onclick = () => { const gr = [...DQ.gr], cl = [...DQ.cl]; if (!gr.len
 function updBulk() {
   const n = bsel.size + gsel.size;
   $('bsel').classList.toggle('on', bulk); $('bsel').title = bulk ? 'إلغاء التحديد' : 'تحديد للنقل أو الحذف';
-  $('ball').hidden = $('bmove').hidden = $('bdel').hidden = !bulk;
+  $('ball').hidden = $('bmove').hidden = $('bdel').hidden = $('btrim').hidden = !bulk;
   $('bmove').dataset.n = $('bdel').dataset.n = n || ''; $('bmove').disabled = $('bdel').disabled = !n;
+  $('btrim').dataset.n = bsel.size || ''; $('btrim').disabled = !bsel.size;
 }
 $('bsel').onclick = () => { bulk = !bulk; bsel.clear(); gsel.clear(); updBulk(); renderList(); };
 $('ball').onclick = () => {
@@ -3124,14 +3168,15 @@ function initKid(d) {
   KICKED = false; KOPTS = d.opts || {}; try { kuiApply(); } catch (e) {} IDLE_T0 = Date.now(); idleHide(); OPENG = new Set(d.open || []); OPENONLY = false; WEBS = d.webs || []; closeWeb(true);
   locked = false; $('lockov').hidden = true; showHome(); if (!ST.ok) lockKid(ST.msg); else if (d.noProfile) showLogin();
 }
-function lockKid(msg) { closeWeb(true); OPENONLY = false; locked = true; closeGames(); stopPlayer(); $('lockmsg').textContent = msg || ''; $('lockov').hidden = false; updLockUI(); }
+function lockKid(msg) { LKEXP = false; closeWeb(true); OPENONLY = false; locked = true; closeGames(); stopPlayer(); $('lockmsg').textContent = msg || ''; $('lockov').hidden = false; updLockUI(); }
+var LKEXP = false;
 function updLockUI() {
-  const q = ST.req, pe = q && q.st === 'pending', can = !!ST.canReq, again = !!(q && q.n >= 1);
-  $('lockrb').hidden = !can || !!pe; $('lockback').hidden = !KTOKEN; $('lockopen').hidden = !hasOpen();
-  $('lockrb').querySelectorAll('[data-rq]').forEach(b => { b.hidden = again ? b.dataset.rq !== '10' : b.dataset.rq === '10'; });
+  const q = ST.req, pe = q && q.st === 'pending', can = !!ST.canReq && !KICKED;
+  $('lockask').hidden = !can || !!pe; $('lockrb').hidden = !can || !!pe || !LKEXP; $('lockback').hidden = !KTOKEN; $('lockopen').hidden = !hasOpen() || KICKED;
   $('lockreq').textContent = pe ? 'أُرسل طلبك إلى حسابك الرئيسي، بانتظار الموافقة...' : (can && q && q.st === 'rejected') ? 'لم يوافق حسابك الرئيسي على آخر طلب.' : '';
 }
-document.querySelectorAll('#lockrb [data-rq]').forEach(b => b.onclick = () => reqTime(+b.dataset.rq));
+document.querySelectorAll('#lockrb [data-rq]').forEach(b => b.onclick = () => { LKEXP = false; document.querySelectorAll('#lockrb [data-rq]').forEach(x => x.disabled = true); reqTime(+b.dataset.rq); setTimeout(() => document.querySelectorAll('#lockrb [data-rq]').forEach(x => x.disabled = false), 1500); });
+$('lockask').onclick = () => { LKEXP = !LKEXP; updLockUI(); if (LKEXP) setTimeout(() => { try { $('lockrb').querySelector('[data-rq]').focus(); } catch (e) {} }, 30); };
 $('lockback').onclick = () => { exitAppFS(); beat(); const kt = KTOKEN; saveProg(true).then(() => run('kidLogout', kt)).catch(() => {}); KTOKEN = ''; locked = false; $('lockov').hidden = true; stopPlayer(); ALL = []; PL = []; document.body.classList.add('home'); renderCards(); updKbar(); showLogin(); };
 function applyStatus(s) {
   if (!s) return;
@@ -3186,7 +3231,7 @@ function doExit() {
   else if (KTOKEN) { sp.then(() => run('kidLogout', kt)).catch(() => {}); KTOKEN = ''; stopPlayer(); ALL = []; PL = []; renderCards(); document.body.classList.add('home'); updKbar(); showLogin(); }
   else { window.close(); toast('يمكنك إغلاق هذه النافذة'); }
 }
-$('exitbtn').onclick = $('lockexit').onclick = doExit; $('backbtn').onclick = showHome;
+$('exitbtn').onclick = $('lockexit').onclick = () => MODE === 'kid' ? kidExitBrowser() : doExit(); $('backbtn').onclick = showHome;
 $('lockbtn').onclick = () => MODE === 'kid' ? openP('enter') : lockParent();
 $('lockpar').onclick = () => openP('ext');
 
@@ -3228,10 +3273,10 @@ function renderReqs(box, list, done) {
   if (!list.length) { box.append(E('p', 'hint', 'لا توجد طلبات معلّقة.')); return; }
   const own = ME && ME.role === 'owner';
   list.forEach(r => { const row = E('div', 'rqc');
-    row.append(E('div', 'rqh', '👤 ' + r.kid + ' يطلب ' + r.min + (r.min === 10 ? ' دقائق' : ' دقيقة') + ' إضافية ' + (r.g ? 'للتسلية والترفيه 🎮' : 'للمشاهدة 🎬')),
+    row.append(E('div', 'rqh', '👤 ' + r.kid + ' يطلب ' + r.min + (r.min <= 10 ? ' دقائق' : ' دقيقة') + ' ' + (r.g ? 'إضافية للتسلية والترفيه 🎮' : 'مشاهدة إضافية 🎬') + '. هل توافق؟'),
       E('small', 'hint', '🕒 ' + r.at.slice(11) + (own && r.par ? ' · الحساب الرئيسي: ' + plab(r.par) : '')));
     const bt = E('div', 'rqb'); bt.append(E('span', 'hint', 'الموافقة على:'));
-    (r.min === 10 ? [10, 15, 30] : [15, 30, 45, 60]).forEach(m => { const b = E('button', 'btn' + (m === r.min ? ' primary' : ''), '✅ ' + m + ' د'); b.type = 'button';
+    [...new Set([r.min, 5, 10, 15, 30])].sort((a, b) => a - b).forEach(m => { const b = E('button', 'btn' + (m === r.min ? ' primary' : ''), '✅ ' + m + ' د'); b.type = 'button';
       b.onclick = () => { bt.querySelectorAll('button').forEach(x => x.disabled = true);
         run('resolveRequest', r.id, true, m).then(l => { toast('✅ أُضيفت ' + m + ' دقيقة إلى ' + r.kid); done(l, true); }).catch(e => { bt.querySelectorAll('button').forEach(x => x.disabled = false); toast(e.message, true); }); };
       bt.append(b); });
@@ -3516,8 +3561,7 @@ function gamesInfoText() { return (MODE === 'kid' && GST && GST.remaining != nul
 function updGRem() { try { $('gamesfr').contentWindow.postMessage({ kidsGamesInfo: gamesInfoText() }, '*'); } catch (e) {} }
 function updGamesBtn() { $('gamesbtn').hidden = MODE === 'kid' && !!GST && !!GST.off; }
 function gamesMsg(s) {
-  const pe = !!(s.req && s.req.st === 'pending'), again = !!(s.req && s.req.n >= 1);
-  $('gmreq').querySelectorAll('[data-gq]').forEach(b => { b.hidden = again ? b.dataset.gq !== '10' : b.dataset.gq === '10'; });
+  const pe = !!(s.req && s.req.st === 'pending');
   $('gmtxt').textContent = pe ? 'أُرسل طلبك إلى حسابك الرئيسي، بانتظار الموافقة...' : (s.msg || 'التسلية والترفيه غير متاحة الآن.');
   $('gmreq').hidden = !s.canReq || pe; $('gamodal').hidden = false;
 }
@@ -4861,6 +4905,56 @@ function nextCd() {
   else { el.textContent = '🎉 حان وقت الفترة التالية…'; if (Date.now() - NCD_POLL > 10000) { NCD_POLL = Date.now(); run('getKidStatus', KID).then(applyStatus).catch(() => {}); } }
 }
 setInterval(() => { if (MODE === 'kid' && OPENONLY) nextCd(); }, 1000);
+
+/* ================= «الخروج من المتصفح»: تسجيل خروج التابع ثم إغلاق المتصفح =================
+   المتصفح يسمح بإغلاق النافذة فقط في بعض الحالات (التطبيق المثبّت أو نافذة فتحها المشغل)، وإلا تظهر شاشة وداع */
+function kidExitBrowser() {
+  try { closeGames(); } catch (e) {} try { closeWeb(true); } catch (e) {} try { idleHide(); } catch (e) {}
+  if (pend >= 5) beat(); const sp = saveProg(true), kt = KTOKEN;
+  if (DATA.kiosk) return doExit();
+  KTOKEN = ''; if (kt) Promise.resolve(sp).then(() => run('kidLogout', kt)).catch(() => {});
+  stopPlayer(); ALL = []; PL = []; locked = false; $('lockov').hidden = true; document.body.classList.add('home'); renderCards(); updKbar(); exitAppFS();
+  $('byeov').hidden = false;
+  setTimeout(() => { try { window.close(); } catch (e) {} try { if (window.top !== window) window.top.close(); } catch (e) {} }, 350);
+}
+$('byeback').onclick = () => { $('byeov').hidden = true; if (DATA.hasPw) showLogin(); else location.reload(); };
+
+/* ================= قص جماعي لعدة مقاطع (البداية / النهاية / الوسط) ================= */
+const trMode = () => (document.querySelector('input[name="trm"]:checked') || {}).value || 's';
+function trSync() { const m = trMode(); $('trlen').hidden = m === 'm'; $('trmid').hidden = m !== 'm'; }
+document.querySelectorAll('input[name="trm"]').forEach(r => r.onchange = trSync);
+document.querySelectorAll('.trq [data-t]').forEach(b => b.onclick = () => { $('trd').value = b.dataset.t; });
+$('trx').innerHTML = ico('x'); $('trx').onclick = $('trc').onclick = () => { $('trmodal').hidden = true; };
+$('trmodal').addEventListener('mousedown', e => { if (e.target === $('trmodal')) $('trmodal').hidden = true; });
+$('btrim').onclick = () => {
+  const cl = [...bsel].map(clipByName).filter(Boolean); if (!cl.length) return toast('حدّد مقاطع أولاً', true);
+  const has = cl.filter(c => c.skipR && c.skipR.length).length;
+  $('trn').textContent = 'سيُطبَّق على ' + cl.length + ' مقطع' + (has ? ' (' + has + ' منها فيه قص سابق)' : '') + '.';
+  $('trclr').hidden = !has; trSync(); $('trmodal').hidden = false; setTimeout(() => (trMode() === 'm' ? $('trf') : $('trd')).focus(), 30);
+};
+function trApply(fn, msg) {
+  const cl = [...bsel].map(clipByName).filter(Boolean), items = [];
+  cl.forEach(c => { c.skipR = fn(c.skipR || []); c.skips = fmtSkips(c.skipR); if (!c.local) items.push({ name: c.name, text: c.skips }); });
+  markKey = ''; if (PL[i] && cl.includes(PL[i])) { try { renderSkips(); } catch (e) {} }
+  $('trmodal').hidden = true; renderList();
+  if (!items.length) return toast(msg);
+  $('trok').disabled = true;
+  run('saveSkipsMany', items).then(n => toast(msg + ' (' + n + ' مقطع)'))
+    .catch(e => toast(/not found|not a function/i.test(e.message) ? 'ملف Code.gs قديم: استبدله بالنسخة الأخيرة ثم انشر' : 'تعذّر الحفظ: ' + e.message, true))
+    .finally(() => { $('trok').disabled = false; });
+}
+$('trok').onclick = () => {
+  const m = trMode(); let r;
+  if (m === 'm') { const a = parseT($('trf').value), b = parseT($('trto').value);
+    if (isNaN(a) || isNaN(b)) return toast('أدخل «من» و«إلى» بصيغة د:ث مثل 2:00', true);
+    if (b <= a) return toast('وقت «إلى» يجب أن يكون أكبر من «من»', true); r = [Math.floor(a), Math.floor(b)]; }
+  else { const d = parseT($('trd').value); if (!(d > 0)) return toast('أدخل المدة بصيغة د:ث مثل 0:30', true);
+    r = m === 's' ? [0, Math.floor(d)] : [-Math.floor(d), Infinity]; }
+  const rp = $('trrep').checked, key = x => x[0] + '|' + x[1];
+  trApply(old => { const base = rp ? [] : old.filter(x => key(x) !== key(r)); return parseSkips(fmtSkips(base.concat([r]))); },
+    '✂️ تم القص: ' + (m === 's' ? 'أول ' + fmt(r[1]) : m === 'e' ? 'آخر ' + fmt(-r[0]) : 'من ' + fmt(r[0]) + ' إلى ' + fmt(r[1])));
+};
+$('trclr').onclick = () => trApply(() => [], 'أُزيل القص من المقاطع المحددة');
 vkSync();
 setMode('kid'); setAudio(AUDIO, true); syncVolUI(); fsChanged(); fillAgrp(); setSide('fd'); ccSync();
 /* ---------- بقاء الجلسة عند تحديث الصفحة (يُحفظ التوكن في sessionStorage فقط، ويُمحى بالخروج أو بإغلاق التبويب) ---------- */
