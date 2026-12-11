@@ -1689,7 +1689,7 @@ const WRITE = new Set(['liveKick', 'setPlayerUrl', 'livePause', 'getPerms', 'set
   'addClip', 'addClips', 'saveProgress', 'addDriveFolder', 'addYouTubePlaylist', 'previewDriveFolder', 'previewYouTubePlaylist', 'previewYouTubeChannel', 'addYouTubeChannel', 'convertPlaylist', 'clearDeleteMarks', 'getPolicy', 'setPolicy', 'resolveQuota', 'endSessions', 'getData', 'extendTime', 'saveKid', 'deleteKid', 'getKids',
   'getReport', 'toggleLike', 'setGroupStyle', 'setContact', 'logParentWatch', 'renameClip', 'deleteClip', 'deleteClips', 'getRequests', 'resolveRequest', 'reportDur', 'getUsers', 'saveUser', 'deleteUser', 'changeMyPassword',
   'getKidClips', 'setKidClip', 'resetKidClip', 'addComment', 'deleteComment', 'moveGroup', 'deleteGroups', 'moveGroups', 'moveClips', 'setGroupSort', 'fillMeta', 'exportLinks', 'restoreLinks', 'backupNow']);
-const KT = new Set(['webCred', 'webFetch', 'livePing', 'kidSaveProgress', 'logWatch', 'getKidStatus', 'getKidData', 'kidAddFav', 'kidRequestTime', 'kidFinish', 'kidPlay', 'kidToggleLike', 'logGames', 'getGamesStatus', 'kidGamesRequest']);
+const KT = new Set(['webCred', 'webFetch', 'livePing', 'kidSaveProgress', 'logWatch', 'getKidStatus', 'getKidData', 'kidAddFav', 'kidRequestTime', 'kidFinish', 'kidPlay', 'kidSkips', 'kidToggleLike', 'logGames', 'getGamesStatus', 'kidGamesRequest']);
 const run = (fn, ...a) => new Promise((ok, no) => {
   if (typeof google === 'undefined' || !google.script) return no(new Error('غير متاح خارج Google Apps Script'));
   google.script.run.withSuccessHandler(ok).withFailureHandler(e => { const m = (e && e.message) || e; if (MODE === 'parent' && /انتهت الجلسة/.test(m)) lockParent(); no(new Error(m)); })[fn](...(WRITE.has(fn) ? [TOKEN, ...a] : KT.has(fn) ? [...a, KTOKEN] : a));
@@ -2331,6 +2331,7 @@ function load() {
   if (WEBON && WEBON.pdf) closeWeb(true);
   pbeat(); saveProg(true);   // حفظ موضع المقطع السابق قبل تبديله
   const tok = ++loadTok; let at = pendingSeek; pendingSeek = 0;
+  if (MODE === 'kid' && PL[i] && !PL[i].local) { const c0 = PL[i]; run('kidSkips', KID, c0.name).then(s => { if (typeof s === 'string' && s !== c0.skips) { c0.skips = s; prepSkips(c0); markKey = ''; } }).catch(() => {}); }
   if (!at && !pendingLoop) { const ra = resumeAt(PL[i]); if (ra) { at = ra; toast('استئناف من ' + fmt(ra)); } }
   LOOP = pendingLoop; pendingLoop = null; RPT.a = null; updLoopUI();
   if (cur && cur.destroy) cur.destroy();
